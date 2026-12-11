@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gray-Step Break Detection (EN)</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">Gray-Step Break Detection for Cameras: Method & Criteria</div><h2>Gray-Step Break Detection for Cameras</h2>
+<p><strong>Principles · Decision Criteria · Engineering Application</strong></p>
+<blockquote>Keywords: gray-scale chart · nominal density · video-level threshold · per-step sampling · first-order difference · step gap · break detection · resolvable steps · contrast retention<br>Audience: image-quality test engineers, ISP / camera tuning engineers</blockquote>
+<h3>Abstract</h3>
+<p>Gray-scale testing is one of the most basic — and most revealing — image-quality evaluations for video recorders and cameras. The traditional approach only reports "how many steps were recognized and what the white/black points are", but that coarse conclusion hides many anomalies buried inside the step-gap sequence.</p>
+<p>This article proposes a <strong>gray-step break detection</strong> method based on <strong>per-step sampling + first-order difference + threshold decision</strong>, which classifies gray-scale anomalies into three types: <strong>Reversal, Jump, and Merge</strong>. It also explains the intrinsic link between break detection and the two other core gray-scale metrics, "resolvable step count" and "contrast retention".</p>
+<p>For white/black points and contrast retention, the article compares two evaluation baselines side by side — <strong>step-by-step conversion from nominal density</strong> vs. <strong>fixed video-level thresholds</strong> — and shows that the latter systematically misjudges too-dark output as compliant. Additionally, for the concentric contour rings (false contours / banding) seen in smooth regions, the quantization origin and the difference from the three break types are analyzed separately. Complete decision criteria, pseudocode, and measured data from a real camera are provided as validation.</p>
+<h3>1. Introduction: Why Step Count Alone Is Not Enough</h3>
+<p>The ideal gray-scale chart behaves like this: from white to black, every step's luminance decreases strictly monotonically, and adjacent steps maintain a stable, sufficiently large luminance gap (step gap). If the gaps are uniform and above the human visibility threshold, every step is clearly distinguishable.</p>
+<p>In a real camera, however, exposure, the gamma curve, dynamic-range compression, and noise reduction all break this ideal relationship. The damage takes several forms:</p>
+<ul>
+<li>One step is *brighter* than the one before it (gray order scrambled)</li>
+<li>The gap between two adjacent steps suddenly becomes extremely large (a gray level lost in between)</li>
+<li>The gap between two adjacent steps approaches zero (two steps merged into one plateau)</li>
+</ul>
+<p>None of these three phenomena can be captured by the sentence "20 steps recognized". <strong>Step count only tells you how many stair treads were counted — not whether those treads are clean, continuous, and reliable.</strong> A break-detection layer on top of the per-step sampling data is therefore necessary.</p>
+<h3>2. Data Foundation: Per-Step Sampling</h3>
+<p>Break detection requires a set of samples sorted by luminance. The steps are:</p>
+<ol>
+<li><strong>Gray-bar localization</strong>: scan each image row horizontally for luminance-gradient energy; pick the rows with the highest gradient energy, spaced far enough apart, as candidate sampling rows; then locate the actual start/end x-coordinates of the gray bar within the candidate rows, avoiding interference such as the ruler markings above the chart.</li>
+<li><strong>Per-step sampling</strong>: divide the gray bar evenly into N segments (one per step); take the mean luminance of pixels near each segment's center as that step's luminance. This yields the luminance sequence L = [L1, L2, …, LN], where L1 is the brightest end (white step) and LN the darkest (black step). For 8-bit images, Li ∈ [0, 255].</li>
+<li><strong>Compute the step-gap sequence</strong>: take the first-order difference Δi = Li − Li+1 — how much luminance drops from step i to step i+1. Ideally, every Δi is positive and relatively uniform.</li>
+</ol>
+<p><img src="../assets/gray/image1.png" alt="Gray bar localization and sampling rows"></p>
+<p>*Fig. 1: Gray-bar localization and sampling rows (yellow dashed lines are chart annotations and must be avoided; the valid sampling rows lie below them at y=300~322; red vertical lines mark the bar's left/right bounds x0/x1).*</p>
+<p>This Δ (step-gap) sequence is the entire input to break detection. <strong>A break is not extra measured data — it is the anomaly decision made on Δ.</strong> The data is the raw luminance sequence; the break is the diagnostic conclusion drawn from its adjacent differences (first-order difference).</p>
+<h3>3. Definitions and Decision Criteria for the Three Break Types</h3>
+<p>Let the median step gap be m (computed only from terms with Δi &gt; 0, to resist the influence of jumps on the mean). Classify each Δi by the following rules.</p>
+<h4>3.1 Reversal — gray order scrambled</h4>
+<p><strong>Definition</strong>: the later step is brighter than the earlier one, i.e. the gap is negative; gray monotonicity is broken.</p>
+<p><strong>Criteria</strong>: Δi &lt; −1 → true reversal; −1 ≤ Δi &lt; −0.5 → micro-reversal (noise level, not counted as a true break).</p>
+<p>The threshold is −0.5 rather than 0, to separate "noise-level tiny bounces" (e.g. −0.3) from "real gray reversals". At the dark end, quantization noise makes luminance jitter within ±1 gray level; a threshold of 0 would misclassify that jitter as breaks. In practice: −1 ≤ Δi &lt; −0.5 is a micro-reversal and is usually not counted; Δi &lt; −1 is a significant reversal — the gray order is genuinely broken, the most severe break type.</p>
+<p><strong>Physical meaning</strong>: a reversal means a dark step reads brighter than a light step, usually corresponding to a locally non-monotonic distortion of the gamma curve, or excessive noise-reduction lift at the dark end.</p>
+<h4>3.2 Jump — a gray level lost in between</h4>
+<p><strong>Definition</strong>: one step's gap is far larger than its neighbors, an isolated spike — the range that should have transitioned gradually between two steps got squeezed into one step.</p>
+<p><strong>Criteria (both conditions must hold)</strong>:</p>
+<ol>
+<li><strong>Amplitude condition</strong>: Δi &gt; 2.5 × m</li>
+<li><strong>Isolation condition</strong>: Δi−1 &lt; 0.6 × Δi or Δi+1 &lt; 0.6 × Δi (at least one neighbor is far smaller, confirming this is a "spike", not a uniformly stretched section)</li>
+</ol>
+<p><strong>Key design decision</strong>: a large gap alone is not enough. If several bright-end steps stretch out together (e.g. high contrast at the bright end, with consecutive large gaps), that is a legitimate contrast distribution, not a break. Only "one isolated step suddenly large, with both neighbors clearly smaller" proves a gray level was actually lost in between. <strong>The isolation condition exists precisely to exclude the "continuous stretch" false positive.</strong></p>
+<p><strong>Physical meaning</strong>: a jump usually comes from an exposure or gamma curve that is locally too steep — the range between two steps that should have transitioned gradually got squeezed into one step; the curve "snaps" at that point.</p>
+<h4>3.3 Merge — two steps fused into one plateau</h4>
+<p><strong>Definition</strong>: the gap between adjacent steps approaches zero; the two steps have nearly identical luminance, indistinguishable by eye — effectively one step fewer.</p>
+<p><strong>Criteria</strong>: 0 ≤ Δi &lt; 1.0.</p>
+<p><strong>Physical meaning</strong>: a merge means two adjacent steps got merged into the same plateau at the output. A cluster of merges at the dark end shows up as "compressed dark-end gray levels".</p>
+<p><strong>Boundary note</strong>: merge detection must exclude the tail that has already approached the black field. When luminance is near the black-level floor, gaps naturally approach zero; that is normal convergence and must not all be judged as breaks. This article uses a black-level floor of 16 (8-bit limited-range convention); steps whose luminance is near or below it are not counted as merges.</p>
+<h4>3.4 Criteria summary</h4>
+<table>
+<tr><th>Type</th><th>Condition</th><th>Severity</th><th>Typical appearance</th></tr>
+<tr><td>Reversal</td><td>Δi &lt; −1 (true); −1 ≤ Δi &lt; −0.5 (micro, not counted)</td><td>High</td><td>Gray order scrambled; dark step brighter than light step</td></tr>
+<tr><td>Jump</td><td>Δi &gt; 2.5×m and (Δi−1 &lt; 0.6Δi or Δi+1 &lt; 0.6Δi)</td><td>Medium</td><td>Gray level lost in between; curve snaps</td></tr>
+<tr><td>Merge</td><td>0 ≤ Δi &lt; 1.0 (luminance above black floor)</td><td>Medium</td><td>Dark-end compression; plateaus</td></tr>
+</table>
+<h3>4. The Link Between Breaks and the Two Related Metrics</h3>
+<p>Break detection does not exist in isolation — it shares the same ruler with the other two core gray-scale conclusions.</p>
+<h4>4.1 Breaks ↔ resolvable step count</h4>
+<p>The standard requires "resolvable gray steps ≥ 18". The rule: count continuously from the brightest end until the first time an adjacent gap &lt; 2.</p>
+<p>This "gap &lt; 2" threshold and the merge threshold (&lt; 1) share the same ruler, but they are independent criteria and must not be conflated: <strong>a gap in [1, 2) is not a merge (gap ≥ 1), yet it is already below the human visibility threshold (gap &lt; 2).</strong> So "no merges" and "insufficient resolvable steps" can coexist — exactly what happens in our example: all gaps ≥ 1 (no merges), but step 14's gap of 1.5 has dropped below 2, so only the first 13 steps are resolvable.</p>
+<h4>4.2 Breaks ↔ contrast retention (two baselines, never mix them)</h4>
+<p>Gray-scale testing directly affects the contrast conclusion, but there are two ways to take the "baseline", and they must be kept apart.</p>
+<p><strong>Baseline A (step-by-step nominal density — recommended)</strong>: the baseline comes from the chart's own nominal values. The KODAK Q14 has 20 steps with nominal density D_i = 0.05 + 0.1×(i−1), giving reflectance R_i = 10^(−D_i): the whitest step (step 1) reflects 89.1%, the blackest (step 20) only 1.12%. Aligning the whitest step to white level and converting through the standard opto-electronic transfer function (Rec.709 OETF, or the simplified γ = 2.2) yields each step's "theoretically expected code value": full-range (0~255) gives white 255 and black ≈ 35; limited-range (16~235) gives white 235 and black ≈ 41~46.</p>
+<p>Note that the theoretical black-end value is far above the pure black level 0/16 — <strong>because the blackest step still reflects 1.12%; it is not pure black.</strong></p>
+<p><strong>Baseline B (fixed video-level thresholds — the traditional way)</strong>: no per-step comparison against nominal values; instead the output code values are compared with fixed video-level thresholds — white aligned to 235 (limited-range white level), black checked against 25 (strictly 16), and "black point &lt; threshold" is judged compliant.</p>
+<p>This implicitly assumes the chart's blackest step is pure black, ignoring its 1.12% reflectance, so it <strong>systematically overestimates the dark-end performance</strong>. The two baselines answer different questions: Baseline B asks "does the output conform to video-level specs?", Baseline A asks "does each gray step faithfully reproduce the chart?". Contrast retention must be judged with Baseline A.</p>
+<h3>5. False Contours (Rings) in Smooth Regions</h3>
+<p>In the smooth background above the gray bar of our test image, an easily overlooked phenomenon appears: instead of a continuous gradient, one sees layer after layer of nested concentric arcs, like map contour lines. This is the classic <strong>false contouring</strong>, also called banding or posterization — a different level of problem from the three break types of Section 3.</p>
+<p><strong>Origin</strong>: natural light varies continuously in space, but a digital image is quantized to 8 bits, so each pixel can only take integer gray levels 0~255. When a region's luminance varies very gently (small gradient s), the continuous ramp is sliced into equal-gray plateaus, with a full quantization step Δ of sudden jump between adjacent plateaus — and the human eye is extremely sensitive to large-area gray steps, so those jumps appear as contour rings.</p>
+<p>The spatial width of a quantization plateau is <strong>δx = Δ / s</strong>: the gentler the gradient (smaller s), the wider and more visible the band; on steep gradients the bands are narrow and invisible. This is exactly why contour rings appear only in the smooth background and never at the gray-patch edges.</p>
+<p><strong>Difference from the three break types</strong>: reversal/jump/merge describe anomalies in the first-order difference of the per-step luminance sequence L — local problems *between* steps; false contouring describes the quantization steps of pixel gray levels *within* a single smooth region — a continuity problem *inside* a step. The former is found by tightening the gap criteria; the latter needs gradient analysis of the smooth region or visual inspection under contrast stretching.</p>
+<p><strong>Three ingredients</strong>: (1) the 8-bit quantization step is too coarse; (2) noise reduction erases the smooth region's noise, and without noise to mask the steps they become more visible (faint random noise can originally break up step edges below perception); (3) the mitigations are higher bit depth (10-bit capture/output), dithering before quantization to scatter the steps into fine noise, or ensuring the smooth region keeps a faint natural noise to mask the steps.</p>
+<p><img src="../assets/gray/image2.png" alt="False contours in a smooth region"></p>
+<p>*Fig. 2: False contours in a smooth region: top = original background (rings hard to see), bottom = after contrast stretching (concentric rings appear).*</p>
+<h3>6. Detection Algorithm (Pseudocode)</h3>
+<pre><code>Input:  luminance sequence L[1..N] (L1 brightest, LN darkest)
+Output: break list (step i, type, gap Δi)
+
+01  Δ ← []                            // step-gap sequence
+02  for i = 1 to N−1:
+03      Δ[i] ← L[i] − L[i+1]          // N−1 terms; last step has no gap
+04  P ← { Δ[i] | Δ[i] &gt; 0 }           // positive gaps only
+05  m ← median(P)                     // median step gap
+06  for i = 1 to N−1:
+07      if Δ[i] &lt; −1:                 // significant reversal
+08          mark(i, "Reversal")
+09      elif −1 ≤ Δ[i] &lt; −0.5:        // micro-reversal, noise level
+10          record(i, "Micro-reversal")  // not counted as a true break
+11      elif Δ[i] &gt; 2.5 × m:          // amplitude condition
+12          if Δ[i−1] &lt; 0.6×Δ[i] or Δ[i+1] &lt; 0.6×Δ[i]:   // isolation condition
+13              mark(i, "Jump")
+14      elif 0 ≤ Δ[i] &lt; 1.0:          // merge
+15          if L[i+1] &gt; 16:           // exclude the black-field tail
+16              mark(i, "Merge")</code></pre>
+<h3>7. Measured Validation</h3>
+<p>Results from a real 800×560, 24bpp camera shooting the KODAK Q14 gray-scale chart (gray.bmp). The chart is the standard 20-step version (marks A, 1~6, M, 8~15, B, 17~19). Sampling must avoid the yellow dashed annotation lines overlaid on the image: sampling along the annotation row at y=295 would read the annotation's luminance (~100+) at the dark end instead of the gray steps themselves, lifting the whole black point; take the median over multiple rows at y=300~322 below it.</p>
+<h4>7.1 Per-step sampling data</h4>
+<p>The gray bar was localized at x=58~704 (span ≈ 647px), valid sampling rows y=300~322, 20 steps identified; each step's luminance is the median of its central pixels.</p>
+<table>
+<tr><th>Step</th><th>Luminance</th><th>Gap Δ</th><th>Step</th><th>Luminance</th><th>Gap Δ</th></tr>
+<tr><td>1</td><td>193.0</td><td>+16.0</td><td>11</td><td>43.0</td><td>+5.0</td></tr>
+<tr><td>2</td><td>177.0</td><td>+15.8</td><td>12</td><td>38.0</td><td>+4.0</td></tr>
+<tr><td>3</td><td>161.2</td><td>+19.0</td><td>13</td><td>34.0</td><td>+3.5</td></tr>
+<tr><td>4</td><td>142.2</td><td>+19.2</td><td>14</td><td>30.5</td><td>+1.5</td></tr>
+<tr><td>5</td><td>123.0</td><td>+19.5</td><td>15</td><td>29.0</td><td>+5.0</td></tr>
+<tr><td>6</td><td>103.5</td><td>+23.5</td><td>16</td><td>24.0</td><td>+1.0</td></tr>
+<tr><td>7</td><td>80.0</td><td>+11.0</td><td>17</td><td>23.0</td><td>+2.0</td></tr>
+<tr><td>8</td><td>69.0</td><td>+14.0</td><td>18</td><td>21.0</td><td>+5.0</td></tr>
+<tr><td>9</td><td>55.0</td><td>+6.0</td><td>19</td><td>16.0</td><td>+4.0</td></tr>
+<tr><td>10</td><td>49.0</td><td>+6.0</td><td>20</td><td>12.0</td><td>—</td></tr>
+</table>
+<p><strong>Gap statistics (19 terms)</strong>: min +1.0, max +23.5, mean ≈ 9.5, median m = 6.0 (all positive), jump amplitude threshold 2.5m = 15.0. All gaps positive — no reversals, no merges.</p>
+<h4>7.2 Gap distribution and break marking</h4>
+<p><img src="../assets/en/gray-gap-bars.svg" alt="Step-gap bar chart"></p>
+<p>*Fig. 3: Step-gap bar chart (red = jump, blue = normal; red dashed line = jump threshold 2.5m = 15.0. The re-measured data has all-positive gaps, no reversals or merges.)*</p>
+<h4>7.3 Break detection results</h4>
+<p>Applying the Section 3 criteria:</p>
+<ul>
+<li><strong>Reversals: none.</strong> All 19 gaps are positive (min +1.0); luminance decreases strictly monotonically; no step reads brighter than its predecessor.</li>
+<li><strong>Jump: step 6 (Δ = +23.5)</strong> satisfies "amplitude &gt; 2.5 × median gap (15.0)" and its successor gap (+11.0) is clearly smaller — an isolated spike, judged as <strong>suspected lost gray level (WARN)</strong>. Steps 1~5 have gaps between 15.8~19.5, close to each other — a bright-end continuous stretch, not counted as breaks per the Section 3.2 isolation condition.</li>
+<li><strong>Merges: none.</strong> All gaps ≥ 1.0; no 0 ≤ Δ &lt; 1.0 plateau merges. Note this differs from an earlier version of the conclusion: <strong>the "merges" previously reported at steps 13 and 15 on the dark end came from sampling rows landing on the yellow dashed annotation, which lifted the dark end; they disappeared after re-measurement.</strong></li>
+</ul>
+<h4>7.4 Staircase overview</h4>
+<p><img src="../assets/en/gray-staircase.svg" alt="Gray staircase chart"></p>
+<p>*Fig. 4: Gray staircase: nominal theoretical curve (converted from Q14 density) vs. measured curve.*</p>
+<h3>8. Summary</h3>
+<ol>
+<li><strong>Step count answers "how many treads were counted", not "whether the treads are clean".</strong> A gray-scale report must separate "resolvable step count" from "break detection".</li>
+<li><strong>The three break types (reversal/jump/merge) are anomaly decisions on the first-order difference sequence</strong>; the criteria must consider both amplitude and isolation to exclude noise and legitimate contrast distributions.</li>
+<li><strong>Baselines must be self-consistent</strong>: fixed video-level thresholds systematically overestimate dark-end performance; contrast retention must use step-by-step nominal-density conversion.</li>
+<li>**False contouring is a quantization-step problem *inside* a step**, completely different from the three break types (*between* steps); it needs its own detection and its own mitigations (bit depth, dithering).</li>
+<li><strong>Sampling details decide the conclusion</strong>: a sampling row landing on an annotation line lifts the black point and fabricates merges — in this case, one re-measurement overturned every dark-end conclusion of the earlier version.</li>
+</ol>
+<blockquote>This method has been applied to real camera gray-scale testing; it works with a standard gray chart and a simple script, and suits automated IQ production-line testing.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

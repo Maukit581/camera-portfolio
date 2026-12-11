@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阵列相机试产整改：40% 不良率到零缺陷交付</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">Array Camera: 40% Defect Rate to Zero-Field Failures</div><h2>阵列相机试产可靠性整改：40% 不良率到零缺陷交付</h2>
+<p><strong>关键词</strong>：阵列相机 · 图像拼接 · 试产整改 · 网络稳定性 · 硬件可靠性 · 嵌入式升级 · 量产交付</p>
+<blockquote>角色：测试负责人（接手试产质量问题，主导全量复测与定位，推动系统性整改）<br>成果：不良率 40% → 0 缺陷交付，合同期内分批交付完成，客户满意度 100%</blockquote>
+<hr>
+<h3>一、项目背景</h3>
+<p>基于多个空间位置的相机采集不同视角图像，通过图像拼接实现<strong>超高分辨率、远距离、宽视场</strong>监控的高性能阵列相机系统，支持全景范围内细节的实时调用与事后回放。</p>
+<h3>二、问题：试产即暴雷</h3>
+<p>接手项目时，小批量试产阶段集中爆发多个严重故障：</p>
+<ul>
+<li>网络不通</li>
+<li>主板烧坏</li>
+<li>设备无法启动</li>
+<li>升级失败</li>
+</ul>
+<p><strong>设备不良率高达 40%</strong>，交付合同亮红灯。</p>
+<h3>三、决策与行动</h3>
+<p>果断<strong>暂停试产</strong>，提出<strong>小型化模组测试方案</strong>，组织测试团队在 1 个月内完成全量问题复测与定位，并针对关键问题开展专项测试。</p>
+<h4>问题 1：网络通信不稳定</h4>
+<ul>
+<li><strong>根因</strong>：单排（扁平）网线缺少双绞结构，串扰与 EMI 抑制差，长距离下误码率超标</li>
+<li><strong>措施</strong>：将单排网线改为双绞网线</li>
+<li><strong>结果</strong>：网络通信稳定性提升至 <strong>99.5% 以上</strong></li>
+</ul>
+<h4>问题 2：主板烧坏（故障率 25%）</h4>
+<ul>
+<li><strong>根因</strong>：钽电容在温度升高后浪涌电流失控——钽电容对电压降额与浪涌极其敏感，高温下容易热失控，导致电流过大烧板</li>
+<li><strong>措施</strong>：将钽电容替换为陶瓷电容</li>
+<li><strong>结果</strong>：主板故障率从 <strong>25% 降至 0</strong></li>
+</ul>
+<h4>问题 3：设备无法启动（启动成功率仅 78%）</h4>
+<ul>
+<li><strong>根因</strong>：冗余 log 日志在运行期持续写入，内存/存储被占满，设备启动时资源耗尽无法正常拉起</li>
+<li><strong>措施</strong>：优化软件日志机制，在程序打包时删除冗余 log</li>
+<li><strong>结果</strong>：系统启动成功率由 <strong>78% 提升至 99%</strong></li>
+</ul>
+<h4>问题 4：升级失败</h4>
+<ul>
+<li><strong>根因</strong>：升级文件升级完成后残留在设备上，占用存储并干扰后续升级流程</li>
+<li><strong>措施</strong>：软件在每次升级完成后自动清除升级文件</li>
+<li><strong>结果</strong>：升级成功率<strong>100%</strong></li>
+</ul>
+<h3>四、结果</h3>
+<p>系统性整改和全面测试后，产品运行趋于稳定，重新启动小批量试产顺利通过验证。<strong>最终在合同约定时间内完成产品分批交付，客户满意度 100%。</strong></p>
+<h3>五、经验总结</h3>
+<ol>
+<li><strong>试产不良率是设计缺陷的集中爆发窗口</strong>：40% 不良率下暂停试产是对的决定——继续硬试产只会把问题带进量产和客户现场，返工成本指数级上升。</li>
+<li><strong>四个问题四个层面</strong>：网络（信号完整性）、主板（硬件可靠性选型）、启动（软件资源管理）、升级（部署流程）——说明阵列相机的可靠性是系统工程，单点修复不解决全局。</li>
+<li><strong>小型化模组测试方案的价值</strong>：把整机拆成可独立验证的模组，1 个月完成全量复测与定位，这是测试效率的关键手段。</li>
+<li><strong>量化闭环</strong>：每个问题都有修复前后的数据对照（99.5%/0/99%/100%），这是量产交付的可信证据。</li>
+</ol>
+<hr><hr style="margin:40px 0;"><h2 style="color:#4da3ff;">English Version · 英文对照</h2><h2>From 40% Defect Rate to Zero-Field Failures: An Array-Camera Pilot-Production Reliability Turnaround</h2>
+<p><strong>Keywords</strong>: array camera · image stitching · pilot production rework · network stability · hardware reliability · embedded OTA · production delivery</p>
+<blockquote>Role: test lead (took over a pilot-production quality crisis, led full re-testing and fault localization, drove systemic rework)<br>Results: defect rate 40% → zero-defect delivery; batch delivery completed within contract; 100% customer satisfaction</blockquote>
+<hr>
+<h3>1. Background</h3>
+<p>A high-performance array-camera system built from cameras at multiple spatial positions capturing different viewpoints, stitched into <strong>ultra-high-resolution, long-distance, wide-FOV surveillance</strong>, with real-time detail access and after-the-fact playback across the panoramic range.</p>
+<h3>2. The Problem: Pilot Production Blew Up</h3>
+<p>When I took over, the small-batch pilot run had erupted with multiple severe failures:</p>
+<ul>
+<li>Network link failures</li>
+<li>Motherboard burnouts</li>
+<li>Devices failing to boot</li>
+<li>OTA upgrades failing</li>
+</ul>
+<p><strong>The device defect rate hit 40%</strong>, and the delivery contract was at risk.</p>
+<h3>3. Decisions and Actions</h3>
+<p>I <strong>halted the pilot run</strong>, proposed a <strong>modular test plan</strong>, organized the test team to complete full re-testing and fault localization within one month, and ran targeted tests on the critical issues.</p>
+<h4>Issue 1: Unstable network links</h4>
+<ul>
+<li><strong>Root cause</strong>: flat (single-row) cables lack twisted pairs — weak crosstalk and EMI suppression, with bit-error rates exceeding spec over long runs</li>
+<li><strong>Fix</strong>: replaced single-row cables with twisted-pair cables</li>
+<li><strong>Result</strong>: network stability above <strong>99.5%</strong></li>
+</ul>
+<h4>Issue 2: Motherboard burnouts (25% failure rate)</h4>
+<ul>
+<li><strong>Root cause</strong>: tantalum capacitors lost control of surge current as temperature rose — tantalums are extremely sensitive to voltage derating and inrush; at high temperature they risk thermal runaway, drawing excessive current and burning the board</li>
+<li><strong>Fix</strong>: replaced tantalum capacitors with ceramic capacitors</li>
+<li><strong>Result</strong>: motherboard failure rate <strong>25% → 0</strong></li>
+</ul>
+<h4>Issue 3: Devices failing to boot (only 78% boot success)</h4>
+<ul>
+<li><strong>Root cause</strong>: redundant logs kept writing during runtime until memory/storage was exhausted; at boot the device ran out of resources and failed to come up</li>
+<li><strong>Fix</strong>: optimized the software logging mechanism; redundant logs removed at build/packaging time</li>
+<li><strong>Result</strong>: boot success rate <strong>78% → 99%</strong></li>
+</ul>
+<h4>Issue 4: OTA upgrades failing</h4>
+<ul>
+<li><strong>Root cause</strong>: upgrade files remained on the device after each upgrade, consuming storage and interfering with subsequent upgrade flows</li>
+<li><strong>Fix</strong>: the software now automatically clears upgrade files after every successful upgrade</li>
+<li><strong>Result</strong>: upgrade success rate <strong>100%</strong></li>
+</ul>
+<h3>4. Outcome</h3>
+<p>After systemic rework and full retesting, the product stabilized; the restarted pilot run passed validation. <strong>The batch delivery was completed within the contract window with 100% customer satisfaction.</strong></p>
+<h3>5. Takeaways</h3>
+<ol>
+<li><strong>A pilot-run defect rate is the concentrated eruption window of design flaws.</strong> Halting the run at 40% was the right call — pushing through would have carried every problem into mass production and customer sites, where rework costs rise exponentially.</li>
+<li><strong>Four issues, four layers</strong>: network (signal integrity), motherboard (component reliability selection), boot (software resource management), OTA (deployment flow). Reliability in an array camera is a systems problem; single-point fixes do not solve the whole.</li>
+<li><strong>The value of a modular test plan</strong>: splitting the whole unit into independently verifiable modules let us finish full re-testing and localization in one month — the key lever for test efficiency.</li>
+<li><strong>Quantified closure</strong>: every issue has before/after data (99.5% / 0 / 99% / 100%) — the credible evidence behind a production delivery claim.</li>
+</ol>
+<blockquote>Based on a real production-project post-mortem, anonymized: no client or product details.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

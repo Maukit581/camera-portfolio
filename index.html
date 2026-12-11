@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相机系统工程师 · 作品集</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><div class="hero"><h1>相机系统工程师<br>10 年嵌入式相机 · 16 年硬件研发</h1><p>10 年嵌入式相机全栈（海思平台：传感器接入、ISP 图像质量、高速接口、可靠性整改与量产闭环）；此前 5 年电子教育产品、1 年 3D 打印机研发。以下案例均来自真实项目，已脱敏。</p></div><section class="skills"><h2>能力矩阵</h2><div class="skill-group"><h3>嵌入式相机全栈</h3><p>Sensor bring-up（MIPI/CSI-2、CameraLink、USB）、海思 HiSilicon（Hi3556V200 / Hi3403）、MTK MT6765、Linux / Android 9</p></div><div class="skill-group"><h3>图像质量（IQ）</h3><p>AWB / 3A 调优、色域与 Gamma、灰阶/断层量化检测、MTF 评测、-40~+60℃ 宽温标定</p></div><div class="skill-group"><h3>信号与硬件可靠性</h3><p>MIPI D-PHY 信号完整性、电源完整性、钽/陶瓷电容选型、热管理、NPI 试产整改</p></div><div class="skill-group"><h3>网络与视频链路</h3><p>4G/Wi-Fi 双模、自适应码率、断点续传、环形缓存、音视频优先级调度</p></div><div class="skill-group"><h3>测试体系</h3><p>测试方案设计、模块化测试、根因分析（RCA）、量化验收、量产闭环、客户交付</p></div></section><section class="cases"><h2>实战案例（6）</h2><a class="card" href="cases/case4.html"><h3>Hi3403 MIPI 4-lane 高低温偶发丢包复盘 <a href="cases/case4-en.html" style="font-size:12px;">EN</a></h3><div class="en">MIPI 4-Lane Data Loss at Temperature Extremes</div><p>单路 sensor 高低温偶发丢包、PHY 仍 locked 的边际设计问题：带宽算账证伪、交换实验定位、lane 接触/电源/时序三层根因分析。</p><div class="tags"><span>MIPI CSI-2</span><span>Signal Integrity</span><span>Thermal</span><span>Root Cause</span></div></a><a class="card" href="cases/case2.html"><h3>大面积单色场景 AWB 偏色根因复盘 <a href="cases/case2-en.html" style="font-size:12px;">EN</a></h3><div class="en">AWB Color Cast on Large Monochrome Scenes</div><p>灰度世界失效 → 三通道增益失衡 → 色相偏转；色温滑块与增益的自由度之辨、色度图上的射影变换解释。三图一表。</p><div class="tags"><span>AWB</span><span>ISP 3A</span><span>Color Science</span><span>Gamut Mapping</span></div></a><a class="card" href="cases/case3.html"><h3>灰阶断层检测方法（反转/跳变/粘连） <a href="cases/case3-en.html" style="font-size:12px;">EN</a></h3><div class="en">Gray-Step Break Detection: Method & Criteria</div><p>逐级取样 + 一阶差分 + 阈值判定：三类断层判定准则、完整伪代码、标称密度 vs 视频电平门槛两种口径、实测 20 级验证。</p><div class="tags"><span>IQ Testing</span><span>Gamma</span><span>Methodology</span><span>Automation</span></div></a><a class="card" href="cases/case1.html"><h3>全景相机量产测试与问题闭环 <a href="cases/case1-en.html" style="font-size:12px;">EN</a></h3><div class="en">Panoramic Camera Production Test & Issue Closure</div><p>Hi3556V200 + GMAX4002：422 指令风暴去重流控、-40~+60℃ WB 重标定、低温电机行程重标定；20+ 问题 100% 闭环。</p><div class="tags"><span>HiSilicon</span><span>CameraLink</span><span>RS-422</span><span>Mass Production</span></div></a><a class="card" href="cases/case5.html"><h3>阵列相机试产整改：40% 不良率到零缺陷交付 <a href="cases/case5-en.html" style="font-size:12px;">EN</a></h3><div class="en">Array Camera: 40% Defect Rate to Zero-Field Failures</div><p>暂停试产、模块化测试方案、1 个月全量复测：双绞网线、钽电容→陶瓷、日志清理、升级残留四个整改，全部量化闭环。</p><div class="tags"><span>Reliability</span><span>NPI</span><span>Root Cause</span><span>Delivery</span></div></a><a class="card" href="cases/case6.html"><h3>智能头盔三线优化：防抖/弱网/热管理 <a href="cases/case6-en.html" style="font-size:12px;">EN</a></h3><div class="en">Smart Helmet: EIS, Weak-Net Streaming, Thermal Tuning</div><p>陀螺仪 EIS 重构 + IMX214 对焦重校准：MTF50 +42%；自适应码率 + 断点续传 + 语音优先：3G 续传 100%；8 小时续航。</p><div class="tags"><span>Android</span><span>EIS</span><span>Adaptive Bitrate</span><span>Thermal</span></div></a></section><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

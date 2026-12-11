@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+<rect width="1400" height="1400" fill="#ffffff"/>
+<g transform="translate(0,300)">
+<text x="700" y="60" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1f2937">同一种乘法增益，问题出在「自由度」</text>
+<text x="700" y="100" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="19" fill="#6b7280">色温滑块 = 被约束在黑体轨迹上的一维增益；AWB = 三通道独立，可偏离轨迹做任意方向补偿</text>
+<rect x="90" y="150" width="560" height="600" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="750" y="150" width="560" height="600" rx="18" fill="#fffaf3" stroke="#fde4c7" stroke-width="2"/>
+<text x="370" y="196" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="26" font-weight="600" fill="#0f766e">色温滑块：一维约束</text>
+<text x="1030" y="196" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="26" font-weight="600" fill="#b45309">AWB 三通道：高自由度</text>
+<path d="M 160 660 C 270 540 430 500 590 350" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M 820 660 C 930 540 1090 500 1250 350" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="140" y="700" font-family="PingFang SC, sans-serif" font-size="18" fill="#b45309">暖</text>
+<text x="575" y="340" font-family="PingFang SC, sans-serif" font-size="18" fill="#2563eb">冷</text>
+<text x="140" y="726" font-family="PingFang SC, sans-serif" font-size="16" fill="#9ca3af">黑体轨迹（示意）</text>
+<circle cx="375" cy="521" r="17" fill="#ffffff" stroke="#0f766e" stroke-width="5"/>
+<path d="M 320 560 L 355 532" stroke="#0f766e" stroke-width="4" marker-end="url(#ag)"/>
+<path d="M 430 482 L 397 509" stroke="#0f766e" stroke-width="4" marker-end="url(#ag)"/>
+<text x="230" y="640" font-family="PingFang SC, sans-serif" font-size="19" fill="#374151">R/B 增益联动，只能沿轨迹滑动</text>
+<text x="230" y="672" font-family="PingFang SC, sans-serif" font-size="16" fill="#6b7280">→ 补偿方向永远在「暖—冷」轴上</text>
+<circle cx="1120" cy="620" r="15" fill="#dc2626" stroke="#fff" stroke-width="3"/>
+<text x="1145" y="625" font-family="PingFang SC, sans-serif" font-size="18" fill="#b91c1c">主色：红墙</text>
+<circle cx="905" cy="440" r="15" fill="#06b6d4" stroke="#fff" stroke-width="3"/>
+<text x="930" y="445" font-family="PingFang SC, sans-serif" font-size="18" fill="#0e7490">过补偿：发青</text>
+<path d="M 1105 600 Q 990 470 925 455" fill="none" stroke="#d97706" stroke-width="5" marker-end="url(#ao)"/>
+<text x="960" y="560" font-family="PingFang SC, sans-serif" font-size="17" fill="#b45309">180°（互补方向）</text>
+<text x="830" y="680" font-family="PingFang SC, sans-serif" font-size="19" fill="#374151">三通道独立 → 补偿可偏离黑体轨迹</text>
+<text x="830" y="712" font-family="PingFang SC, sans-serif" font-size="16" fill="#6b7280">红↔青 · 绿↔品红 · 蓝↔黄</text>
+<text x="700" y="830" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="18" fill="#4b5563">线性 RGB 空间：以原点为中心的非等比轴向缩放</text>
+<text x="700" y="862" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="18" fill="#4b5563">投影到色度图（x=X/(X+Y+Z)）：射影变换 —— 白点会移、边界会变形，色相被不均匀偏转</text>
+<text x="700" y="900" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="16" fill="#9ca3af">不是「滑块 vs 增益」两种机制，也不是刚性旋转 —— 是同一种乘法，自由度不同</text>
+</g>
+<defs>
+<marker id="ag" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#0f766e"/></marker>
+<marker id="ao" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#d97706"/></marker>
+</defs>
+</svg>

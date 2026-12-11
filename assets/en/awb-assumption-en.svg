@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="Helvetica,Arial,sans-serif">
+  <rect width="900" height="460" fill="#fafbfc"/>
+  <text x="450" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#222">AWB Premise vs. Monochrome Reality</text>
+  <rect x="200" y="58" width="500" height="56" rx="10" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="450" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a365d">AWB assumes: frame average ≈ neutral gray</text>
+  <line x1="450" y1="116" x2="450" y2="150" stroke="#cbd5e0" stroke-width="2"/>
+  <rect x="200" y="152" width="500" height="70" rx="10" fill="#fff2f2" stroke="#c53030" stroke-width="2"/>
+  <text x="450" y="182" text-anchor="middle" font-size="16" font-weight="bold" fill="#742a2a">Large monochrome scene breaks the premise</text>
+  <text x="450" y="204" text-anchor="middle" font-size="13" fill="#742a2a">almost no neutral pixels → gray-world / white-patch hypothesis fails</text>
+  <line x1="450" y1="224" x2="450" y2="258" stroke="#cbd5e0" stroke-width="2"/>
+  <rect x="200" y="260" width="500" height="52" rx="10" fill="#fffaf0" stroke="#d69e2e" stroke-width="2"/>
+  <text x="450" y="292" text-anchor="middle" font-size="15" font-weight="bold" fill="#744210">Dominant scene color is read as the illuminant</text>
+  <line x1="450" y1="314" x2="450" y2="348" stroke="#cbd5e0" stroke-width="2"/>
+  <rect x="200" y="350" width="500" height="62" rx="10" fill="#f0fff4" stroke="#276749" stroke-width="2"/>
+  <text x="450" y="378" text-anchor="middle" font-size="15" font-weight="bold" fill="#22543d">Inverse compensation is applied</text>
+  <text x="450" y="398" text-anchor="middle" font-size="13" fill="#276749">dominant color gets washed out — the cast appears</text>
+</svg>

@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panoramic Camera Production Test (EN)</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">Panoramic Camera Production Test & Issue Closure</div><h2>Panoramic Camera Production Test &amp; Issue Closure: HiSilicon Hi3556V200 + GMAX4002</h2>
+<p><strong>Keywords</strong>: Hi3556V200 · GMAX4002 global shutter · CameraLink 1.2Gbps · RS-422 control · wide-temperature image quality · production test closure</p>
+<blockquote>Role: test lead (drove the full test process, designed the test plan, controlled key milestones, worked with the R&amp;D team on image-quality tuning and control-protocol verification)<br>Results: 20+ customer technical issues closed at 100% closure rate; product passed all customer acceptance tests</blockquote>
+<hr>
+<h3>1. Background and System Architecture</h3>
+<p>A panoramic camera with the following core architecture:</p>
+<ul>
+<li><strong>Host SoC</strong>: HiSilicon Hi3556V200 high-performance processor</li>
+<li><strong>Sensor</strong>: Gpixel GMAX4002 global-shutter CMOS image sensor</li>
+<li><strong>Transport</strong>: CameraLink interface, 1.2 Gbps high-speed image transfer</li>
+<li><strong>Control</strong>: RS-422 protocol control of the zoom/focus lens</li>
+<li><strong>Features</strong>: dynamic adjustment of exposure time, gain, and other key parameters for complex and changing shooting environments</li>
+</ul>
+<h3>2. Test System and Full-Process Control</h3>
+<ul>
+<li>Drove the full test process per project plan: test plan design, key-milestone control</li>
+<li>Worked with the R&amp;D team on image-quality tuning and control-protocol command-interaction verification</li>
+<li>100% on-schedule delivery at every phase</li>
+<li>Proactively responded to customer feedback; supported whole-unit joint debugging and on-site environment validation</li>
+<li>Closed 20+ customer technical issues at a 100% closure rate; the product passed all customer acceptance trials</li>
+</ul>
+<h3>3. Issue 1: RS-422 Command Storm Crashed the Camera</h3>
+<h4>3.1 Symptom</h4>
+<p>The camera intermittently froze when the remote controller sent zoom/focus commands frequently.</p>
+<h4>3.2 Root cause</h4>
+<p>I led the root-cause analysis and located the failure: <strong>the remote's command interval was too short (repeat sends within 20ms)</strong>, so commands arrived faster than the camera could process them, causing <strong>message-queue blockage on the camera side</strong>.</p>
+<p>The key insight: the problem was not the validity of any single command — it was the <strong>mismatch between the command stream's rate and the camera's consumption rate</strong>. Queues are finite; if production exceeds consumption for long enough, overflow is inevitable.</p>
+<h4>3.3 Fix</h4>
+<p>Drove the communication-mechanism optimization with two layers of protection:</p>
+<ol>
+<li><strong>Command deduplication</strong>: identical commands execute at most once within a window, filtering the remote's repeated sends</li>
+<li><strong>Flow control</strong>: cap the command enqueue rate; excess commands are dropped with a status response</li>
+</ol>
+<h4>3.4 Result</h4>
+<p>System stability improved by <strong>90%</strong>.</p>
+<h3>4. Issue 2: Color Drift at Low Temperature</h3>
+<h4>4.1 Symptom</h4>
+<p>Image colors drifted noticeably near −40°C.</p>
+<h4>4.2 Root cause</h4>
+<p>The sensor and ISP white-balance calibration values failed at low temperature — temperature changes the sensor's spectral response and dark-current characteristics, so white-balance parameters calibrated at room temperature deviate from the actual illuminant estimate at the cold end.</p>
+<h4>4.3 Fix</h4>
+<p>Supported R&amp;D in <strong>recalibrating the ISP white balance</strong> and optimizing the algorithm: temperature-segmented calibration with compensation.</p>
+<h4>4.4 Result</h4>
+<p>Color deviation reduced by <strong>85% across −40°C ~ +60°C</strong>.</p>
+<h3>5. Issue 3: Zoom Motor No Feedback at Low Temperature</h3>
+<h4>5.1 Symptom</h4>
+<p>At low temperature, the zoom command produced no motor feedback and zoom failed.</p>
+<h4>5.2 Root cause</h4>
+<p><strong>The motor's step size became too short in the cold</strong> — increased mechanical resistance shrinks the actual travel, and the step count never reaches the feedback trigger point.</p>
+<h4>5.3 Fix</h4>
+<p>Worked with R&amp;D to <strong>recalibrate the motor's travel range and limit values</strong>, with cold-segment step compensation and limit criteria.</p>
+<h4>5.4 Result</h4>
+<p>Low-temperature zoom restored; the no-feedback issue eliminated.</p>
+<h3>6. Takeaways</h3>
+<ol>
+<li><strong>Fast is not the same as good at the protocol layer.</strong> The command-storm issue was fundamentally a production/consumption rate mismatch; dedup + flow control beat simply speeding up processing.</li>
+<li><strong>Wide-temperature calibration cannot be one-shot.</strong> A −40~+60°C span demands segmented calibration for both white balance and motor travel; room-temperature calibration values inevitably fail at the extremes.</li>
+<li><strong>On a global-shutter + CameraLink architecture, image-quality root causes often sit at the link coordination points</strong> (sensor characteristics, protocol timing, mechanical behavior) rather than in a single-point software bug.</li>
+<li><strong>Test-led root-cause analysis is high-value.</strong> All three issues were located through test-side reproduction experiments and data, not code walkthroughs.</li>
+</ol>
+<blockquote>Based on a real production-project post-mortem, anonymized: no client or product details.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

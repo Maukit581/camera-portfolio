@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Helvetica,Arial,sans-serif">
+  <rect width="900" height="600" fill="#fafbfc"/>
+  <text x="450" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#222">Color Cast on Monochrome Scenes: Two Independent Causal Chains</text>
+  <g stroke="#2b6cb0" stroke-width="2" fill="#ebf4ff">
+    <rect x="60" y="58" width="380" height="46" rx="8"/>
+    <rect x="60" y="128" width="380" height="58" rx="8"/>
+    <rect x="60" y="210" width="380" height="46" rx="8"/>
+    <rect x="60" y="280" width="380" height="52" rx="8"/>
+  </g>
+  <g stroke="#c53030" stroke-width="2" fill="#fff2f2">
+    <rect x="500" y="58" width="380" height="46" rx="8"/>
+    <rect x="500" y="128" width="380" height="58" rx="8"/>
+    <rect x="500" y="210" width="380" height="46" rx="8"/>
+    <rect x="500" y="280" width="380" height="52" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#1a365d" font-size="14">
+    <text x="250" y="86">18% mid-gray metering assumption</text>
+    <text x="250" y="152">White wall / snow reflects ~90%</text>
+    <text x="250" y="172">→ judged "overexposed"</text>
+    <text x="250" y="238">Auto exposure: stop down · faster shutter · lower ISO</text>
+    <text x="250" y="302">White turns gray</text>
+    <text x="250" y="320" font-size="12" font-weight="bold">= BRIGHTNESS problem</text>
+  </g>
+  <g text-anchor="middle" fill="#742a2a" font-size="14">
+    <text x="690" y="86">Gray-world assumption</text>
+    <text x="690" y="152">Dominant scene color</text>
+    <text x="690" y="172">mistaken for the illuminant</text>
+    <text x="690" y="238">Inverse three-channel gains applied</text>
+    <text x="690" y="302">Colors pushed away</text>
+    <text x="690" y="320" font-size="12" font-weight="bold">= COLOR problem</text>
+  </g>
+  <g fill="#718096" font-size="13" text-anchor="middle">
+    <text x="250" y="368" font-weight="bold" fill="#2b6cb0">AUTO EXPOSURE CHAIN (brightness)</text>
+    <text x="690" y="368" font-weight="bold" fill="#c53030">AWB CHAIN (color)</text>
+  </g>
+  <text x="450" y="150" text-anchor="middle" font-size="12" fill="#a0aec0" transform="rotate(-90 450 150)">independent · never talk to each other</text>
+  <rect x="60" y="398" width="380" height="76" rx="8" fill="#f7fafc" stroke="#a0aec0" stroke-dasharray="5,4"/>
+  <text x="76" y="424" font-size="13" font-weight="bold" fill="#4a5568">Secondary factors (minor)</text>
+  <text x="76" y="446" font-size="12" fill="#718096">· discontinuous light-source spectra</text>
+  <text x="76" y="464" font-size="12" fill="#718096">· saturation clipping &amp; JPEG chroma subsampling</text>
+  <text x="76" y="482" font-size="12" fill="#718096">· display calibration &amp; chromatic adaptation</text>
+  <rect x="500" y="398" width="380" height="76" rx="8" fill="#f7fafc" stroke="#a0aec0" stroke-dasharray="5,4"/>
+  <text x="516" y="424" font-size="13" font-weight="bold" fill="#4a5568">Quick triage</text>
+  <text x="516" y="446" font-size="12" fill="#718096">· neutrals also off-color → white balance</text>
+  <text x="516" y="464" font-size="12" fill="#718096">· neutrals fine but all dark → exposure</text>
+  <g stroke="#cbd5e0" stroke-width="1.6" marker-end="none">
+    <line x1="250" y1="106" x2="250" y2="126"/>
+    <line x1="250" y1="188" x2="250" y2="208"/>
+    <line x1="250" y1="258" x2="250" y2="278"/>
+    <line x1="690" y1="106" x2="690" y2="126"/>
+    <line x1="690" y1="188" x2="690" y2="208"/>
+    <line x1="690" y1="258" x2="690" y2="278"/>
+  </g>
+  <text x="450" y="520" text-anchor="middle" font-size="13" fill="#4a5568">Two independent drift directions — that is why color and brightness go wrong <tspan font-weight="bold">at the same time</tspan>.</text>
+</svg>

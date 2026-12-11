@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大面积单色场景 AWB 偏色根因复盘</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">AWB Color Cast on Large Monochrome Scenes</div><h2>为什么大面积单色场景下相机会偏色？一次 AWB 色相偏转问题的完整复盘</h2>
+<blockquote>关键词：AWB、白平衡、色相偏转、色域映射、高饱和单色、ISP 调试</blockquote>
+<h3>一、现象：一面红墙，拍出来发青；一面绿墙，拍出来发紫</h3>
+<p>项目调试阶段遇到一个很典型的问题：相机拍普通场景一切正常，但一进入<strong>大面积单色环境</strong>（纯色墙面、单色幕布、大面积涂装表面），颜色就开始「跑偏」——</p>
+<ul>
+<li>大面积红色 → 往青灰方向偏</li>
+<li>大面积绿色 → 往品红方向偏</li>
+<li>大面积蓝色 → 往紫红方向翻</li>
+</ul>
+<p>而且偏得不是一点点：不是整体变亮变暗，而是<strong>色相整体偏转了一个角度</strong>，像色环被不均匀地拧了一下。</p>
+<p>这个问题最迷惑人的地方在于：<strong>单色场景恰恰是人眼觉得「最简单」的场景</strong>，为什么反而最容易翻车？</p>
+<h3>二、先看全景：两条互不干扰的主因链</h3>
+<p><img src="../assets/awb-two-chains.png" alt="大面积单色偏色：两条独立的主因链"></p>
+<p>*图 1：偏色不是单一原因造成的，而是「测光链」和「白平衡链」各自跑偏、互不通信。*</p>
+<p><strong>测光链（管亮度）</strong>：</p>
+<p>18% 中灰假设 → 白墙/雪景反射率约 90%，被判「过亮」→ 自动收光圈、提快门、降 ISO → 白变成灰。这是<strong>亮度问题</strong>，不是色彩问题。</p>
+<p><strong>白平衡链（管颜色）</strong>：</p>
+<p>灰度世界假设 → 满屏主色被误判成「光源色」→ 算出反向三通道增益 → 颜色被推走。这是<strong>色彩问题</strong>。</p>
+<p>两条链<strong>独立工作</strong>，所以偏色和实际亮度、实际色相会同时跑偏。</p>
+<p>次要叠加因素（影响通常小得多）：</p>
+<ul>
+<li>光源光谱不连续（同色异谱失败）</li>
+<li>饱和削波与 JPEG 色度子采样（边缘渗色）</li>
+<li>显示器未校准与观察者的视觉色适应</li>
+</ul>
+<p><strong>判断技巧</strong>：中性物也偏 → 白平衡问题；中性物正常但整体暗 → 测光问题。</p>
+<h3>三、根因一：AWB 不是「色温滑块」，它是三通道独立的增益</h3>
+<p><img src="../assets/awb-assumption.png" alt="AWB 灰世界假设在大面积单色下失效"></p>
+<p>*图 2：AWB 默认画面平均≈中性灰；大面积单色打破这一前提，主色被当成光源色，算法做反向补偿，主色被冲淡、出现偏色。*</p>
+<p>先纠正一个常见误解：<strong>色温滑块本身也是通道增益</strong>。比如 AgX 的实现里，温度滑块直接换算成 R/B 通道倍数：</p>
+<pre><code>r_mult = 1 + temperature / 200
+b_mult = 1 - temperature / 200</code></pre>
+<p>所以「色温滑块」和「三通道增益」不是两种机制，<strong>是同一种乘法操作</strong>。真正的区别在<strong>自由度</strong>：</p>
+<ul>
+<li><strong>色温滑块</strong>：被约束在<strong>黑体轨迹附近做一维滑动</strong>——R/B 增益联动，补偿方向永远沿着「暖—冷」这条线</li>
+<li><strong>AWB 的三通道增益</strong>：三个通道独立放开，补偿方向可以是色度平面上的<strong>任意方向</strong></li>
+</ul>
+<p>这就解释了为什么普通场景没问题、大面积单色反而翻车：</p>
+<p>大面积单色 → 画面几乎没有中性色 → 灰度世界假设失效 → 光源估计点偏离黑体轨迹 → AWB 在<strong>黑体轨迹之外</strong>做补偿。正确做法本该沿黑体轨迹调色温，此时却变成了沿任意方向推颜色——<strong>方向错了，推得越狠偏得越多</strong>。</p>
+<p><img src="../assets/awb-mechanism.png" alt="为什么蓝色会翻成红色：通道增益的机制"></p>
+<p>*图 3：AWB 做的是 R/G/B 三通道各乘各的增益，不是整体调色温；增益失衡时，颜色沿增益向量方向被推走——例如蓝墙「压 B 提 R」，蓝 → 紫 → 红，补偿越猛翻得越彻底。*</p>
+<p><strong>注意</strong>：这里要区分两件事——「180° 互补」描述的是<strong>均衡补偿过头后的落点</strong>；「蓝→紫→红」描述的是<strong>红通道主导时的实际位移</strong>。具体路径取决于三通道增益的比例，不是色相环上刚性的旋转。比如：</p>
+<ul>
+<li>蓝墙：压 B 增益、提 R 增益 → 蓝 → 紫 → 红</li>
+<li>红墙：压 R 增益、提 G/B 增益 → 红 → 蓝灰 / 青灰</li>
+</ul>
+<p><strong>再说数学本质</strong>：R' = R × Gr 在<strong>线性 RGB 空间</strong>里确实是以原点为中心的非等比轴向缩放；但投影到色度图（x = X/(X+Y+Z)）时，因为要除以通道和，它变成<strong>射影变换</strong>——白点会移动、色域边界会变形。小增益时近似「平移」，增益一大，色相分布就被<strong>不均匀地拉伸/偏转</strong>。这不是刚性的「旋转」，但视觉上就是色相跑偏了。</p>
+<p>一句话总结：<strong>问题不在「增益 vs 滑块」，而在「约束在黑体轨迹上的一维补偿」被放开成了「任意方向的三通道补偿」。</strong></p>
+<h3>四、根因二：测光链与「色域 / 后处理」的叠加</h3>
+<p>回到图 1 的测光链：大面积高饱和单色 + 平均测光，很容易让画面<strong>过曝</strong>，通道饱和后比例失真；同时高饱和色本身色度就靠外，进入目标色域（sRGB/Rec.709）做映射时，超色域部分被<strong>裁剪或移位</strong>——逐通道裁剪会再次破坏色相。</p>
+<p>这就是「双重打击」：AWB 先把颜色推偏一次，色域映射再补一刀；如果链路里还有 JPEG 色度子采样，边缘还会渗色。</p>
+<h3>五、解决方案：分三层处理</h3>
+<h4>1. AWB 层面：场景感知，别让单色场景「带偏」白平衡</h4>
+<ul>
+<li><strong>单色场景检测</strong>：统计画面色度方差，若方差极低且主色饱和度高，判定为「大面积单色」，降低 AWB 收敛速度或暂时冻结白平衡</li>
+<li><strong>中性像素优先</strong>：AWB 估计只用接近中性的像素（低饱和区域），剔除高饱和色块，避免被大面积单色污染</li>
+<li><strong>退回黑体轨迹先验</strong>：单色场景下冻结 AWB 或退回上一帧/出厂色温，等场景恢复再重新收敛</li>
+</ul>
+<h4>2. 色域映射层面：软裁剪，保色相</h4>
+<ul>
+<li>不用逐通道硬裁剪，改用<strong>保色相压缩</strong>：保持色相与亮度，只压缩饱和度（chroma），把超色域颜色「拉回来」而不是「切掉」</li>
+<li>对高饱和单色单独做色域边界预判，提前压缩</li>
+</ul>
+<h4>3. 测光层面：高光保护</h4>
+<ul>
+<li>大面积亮色场景启用高光优先测光，避免通道饱和导致的色彩比例失真</li>
+</ul>
+<h3>六、验证方法（可复现）</h3>
+<ol>
+<li><strong>构造测试场景</strong>：大面积纯色卡（红/绿/蓝/白），覆盖画面 80% 以上面积</li>
+<li><strong>固定光源</strong>：D65 标准光源，避免环境光干扰</li>
+<li><strong>逐档曝光</strong>：从欠曝到过曝各拍一组，观察偏色随曝光的恶化曲线</li>
+<li><strong>色度测量</strong>：用色度计/标准色卡取 ROI 的 Lab 值，计算 ΔE 与色相角偏移</li>
+<li><strong>对比验证</strong>：修改前后各测一轮，量化色相角偏差与 ΔE 的改善</li>
+</ol>
+<h3>七、经验总结（方法论）</h3>
+<ol>
+<li><strong>先分清偏色属于哪一类</strong>：是白点整体偏了（光源估计错），还是色相被不均匀偏转（增益/色域/测光导致）——两者的排查路径完全不同</li>
+<li><strong>AWB 的乘性本质 + 高自由度</strong>，决定了它在极端场景下必然需要保护策略</li>
+<li><strong>色域裁剪是隐形的偏色源</strong>，逐通道裁剪会破坏色相</li>
+<li>排查顺序：先看色相角，再看增益，再看色域，最后看测光——从现象反推机制，比盲调参数快得多</li>
+</ol>
+<hr>
+<blockquote>本文基于真实量产项目的问题复盘，已脱敏处理，不含客户与产品信息。</blockquote><hr style="margin:40px 0;"><h2 style="color:#4da3ff;">English Version · 英文对照</h2><h2>Why Do Cameras Show Color Casts on Large Monochrome Scenes? An AWB Hue-Deflection Root-Cause Review</h2>
+<blockquote>Keywords: AWB · white balance · hue deflection · gamut mapping · high-saturation monochrome · ISP tuning</blockquote>
+<h3>1. The Symptom: A Red Wall Comes Out Cyan, a Green Wall Comes Out Purple</h3>
+<p>A very typical failure during project tuning: the camera behaves perfectly on ordinary scenes, but the moment it faces a <strong>large monochrome environment</strong> (a solid-color wall, a monochrome backdrop, a large painted surface), colors start to "run away" —</p>
+<ul>
+<li>Large red area → drifts toward cyan-gray</li>
+<li>Large green area → drifts toward magenta</li>
+<li>Large blue area → flips toward purple-red</li>
+</ul>
+<p>And it is not subtle: rather than the image getting uniformly brighter or darker, <strong>the hue deflects by a noticeable angle</strong>, as if the color wheel had been twisted unevenly.</p>
+<p>The most puzzling part: a monochrome scene is exactly what the human eye considers the *simplest* scene. Why does it fail the most easily?</p>
+<h3>2. The Big Picture: Two Independent Causal Chains</h3>
+<p><img src="../assets/en/awb-two-chains-en.svg" alt="Two independent causal chains of color cast on monochrome scenes"></p>
+<p>*Fig. 1: The color cast has no single cause — the exposure chain and the white-balance chain drift independently and never talk to each other.*</p>
+<p><strong>The exposure chain (brightness)</strong>:</p>
+<p>18% mid-gray assumption → a white wall or snow reflects ~90% and is judged "overexposed" → the camera stops down aperture, raises shutter, drops ISO → white turns gray. This is a <strong>brightness</strong> problem, not a color problem.</p>
+<p><strong>The white-balance chain (color)</strong>:</p>
+<p>Gray-world assumption → the dominant scene color is mistaken for the illuminant → inverse three-channel gains are computed → colors get pushed away. This is a <strong>color</strong> problem.</p>
+<p>The two chains work <strong>independently</strong>, so color and brightness drift at the same time.</p>
+<p>Minor compounding factors (usually much smaller):</p>
+<ul>
+<li>Discontinuous light-source spectra (metamerism failure)</li>
+<li>Saturation clipping and JPEG chroma subsampling (edge bleed)</li>
+<li>Uncalibrated displays and observer chromatic adaptation</li>
+</ul>
+<p><strong>A quick triage trick</strong>: neutral objects also look off-color → white-balance problem; neutrals look fine but everything is dark → exposure problem.</p>
+<h3>3. Root Cause #1: AWB Is Not a "Color-Temperature Slider" — It Is Three Independent Channel Gains</h3>
+<p><img src="../assets/en/awb-assumption-en.svg" alt="The gray-world assumption breaks down on large monochrome scenes"></p>
+<p>*Fig. 2: AWB assumes the frame averages to neutral gray; a large monochrome area breaks that premise. The dominant color is mistaken for the illuminant, the algorithm applies inverse compensation, and the dominant color is washed out and cast.*</p>
+<p>First, clear up a common misconception: <strong>a color-temperature slider is itself just channel gains</strong>. In AgX, for example, the temperature slider maps directly to R/B channel multipliers:</p>
+<pre><code>r_mult = 1 + temperature / 200
+b_mult = 1 - temperature / 200</code></pre>
+<p>So a "color-temperature slider" and "three-channel gains" are not two different mechanisms — <strong>they are the same multiplicative operation</strong>. The real difference is in <strong>degrees of freedom</strong>:</p>
+<ul>
+<li><strong>Color-temperature slider</strong>: constrained to a <strong>one-dimensional slide along the blackbody locus</strong> — R/B gains move together, and the compensation direction always lies along the warm–cool line</li>
+<li><strong>AWB three-channel gains</strong>: all three channels are free, so the compensation direction can be <strong>any direction in the chromaticity plane</strong></li>
+</ul>
+<p>This is exactly why ordinary scenes work and large monochrome scenes blow up:</p>
+<p>Large monochrome area → almost no neutral pixels → the gray-world/white-patch assumption fails → the illuminant estimate departs from the blackbody locus → AWB compensates *off* the blackbody locus. What should have been a one-dimensional temperature adjustment becomes a push in an arbitrary direction — <strong>the wrong direction, and the harder it pushes, the worse the cast gets</strong>.</p>
+<p><img src="../assets/en/awb-mechanism-en.svg" alt="Why blue flips to red: the mechanics of channel gains"></p>
+<p>*Fig. 3: AWB multiplies each of the R/G/B channels by its own gain — it is not a global color-temperature adjustment. When gains become unbalanced, colors are pushed along the gain-vector direction — for example, a blue wall with "B down, R up" goes blue → purple → red; the stronger the compensation, the further the flip.*</p>
+<p><strong>One distinction to keep straight</strong>: the "180° complementary" description refers to the landing point after *balanced* over-compensation, while "blue → purple → red" describes the actual displacement when the *red channel dominates*. The concrete path depends on the ratio of the three channel gains — it is not a rigid 180° rotation on the hue wheel. For example:</p>
+<ul>
+<li>Blue wall: B gain down, R gain up → blue → purple → red</li>
+<li>Red wall: R gain down, G/B gains up → red → blue-gray / cyan-gray</li>
+</ul>
+<p><strong>The math</strong>: R' = R × Gr is, in <strong>linear RGB space</strong>, an axis-aligned non-uniform scaling about the origin — that much is true. But once you project onto the chromaticity diagram (x = X/(X+Y+Z)), dividing by the channel sum turns it into a <strong>projective transform</strong> — the white point moves and the gamut boundary deforms. Small gains look like a "shift"; large gains stretch and deflect the hue distribution <strong>unevenly</strong>. It is not a rigid "rotation", but visually the hues run away.</p>
+<p>One-line summary: <strong>the problem is not "gains vs slider" — it is that a one-dimensional compensation constrained to the blackbody locus got released into an arbitrary-direction three-channel compensation.</strong></p>
+<h3>4. Root Cause #2: The Exposure Chain and the Gamut / Post-Processing Double Hit</h3>
+<p>Back to the exposure chain in Fig. 1: a large high-saturation monochrome area plus average metering easily <strong>overexposes</strong> the frame; saturated channels distort the ratios. Meanwhile, high-saturation colors already sit near the edge of the target gamut (sRGB / Rec.709), and during gamut mapping the out-of-gamut parts get <strong>clipped or shifted</strong> — per-channel clipping damages hue a second time.</p>
+<p>This is the "double hit": AWB pushes the color off once, and gamut mapping lands a second blow; if JPEG chroma subsampling is also in the chain, edges bleed as a bonus.</p>
+<h3>5. The Fix: Three Layers</h3>
+<h4>Layer 1 — AWB: scene awareness, don't let monochrome scenes lead white balance astray</h4>
+<ul>
+<li><strong>Monochrome-scene detection</strong>: compute the frame's chromaticity variance; if it is extremely low and the dominant color is highly saturated, classify the scene as "large monochrome", slow AWB convergence, or temporarily freeze white balance</li>
+<li><strong>Neutral-pixel priority</strong>: estimate AWB using only near-neutral pixels (low-saturation regions), excluding high-saturation patches so large monochrome areas cannot pollute the estimate</li>
+<li><strong>Fall back to the blackbody-locus prior</strong>: freeze AWB or revert to the previous frame / factory color temperature in monochrome scenes, and resume convergence once the scene changes</li>
+</ul>
+<h4>Layer 2 — Gamut mapping: soft clip, preserve hue</h4>
+<ul>
+<li>No per-channel hard clipping. Use <strong>hue-preserving compression</strong>: keep hue and luminance, compress only saturation (chroma), and *pull* out-of-gamut colors back instead of cutting them off</li>
+<li>Pre-detect gamut boundaries for high-saturation monochrome and compress early</li>
+</ul>
+<h4>Layer 3 — Metering: highlight protection</h4>
+<ul>
+<li>Enable highlight-priority metering for large bright-color scenes to avoid channel saturation and the resulting ratio distortion</li>
+</ul>
+<h3>6. Verification (Reproducible)</h3>
+<ol>
+<li><strong>Build the test scene</strong>: a large solid-color chart (red/green/blue/white) covering 80%+ of the frame</li>
+<li><strong>Fix the illuminant</strong>: D65 standard source, no ambient-light contamination</li>
+<li><strong>Step exposure</strong>: shoot a series from underexposed to overexposed and watch the cast-vs-exposure curve</li>
+<li><strong>Measure chromatically</strong>: take Lab values of ROIs with a colorimeter / standard chart; compute ΔE and hue-angle offset</li>
+<li><strong>Before/after</strong>: quantify the improvement in hue-angle deviation and ΔE with the fix applied</li>
+</ol>
+<h3>7. Takeaways (Methodology)</h3>
+<ol>
+<li><strong>First classify the cast</strong>: is the whole white point shifted (wrong illuminant estimate), or is the hue deflected unevenly (gains / gamut / metering)? The two lead to completely different debugging paths</li>
+<li><strong>AWB's multiplicative nature plus its high degrees of freedom</strong> mean it inevitably needs protection strategies for extreme scenes</li>
+<li><strong>Gamut clipping is an invisible color-cast source</strong>; per-channel clipping destroys hue</li>
+<li>Debugging order: hue angle first, then gains, then gamut, then metering — work from symptom back to mechanism; it beats blind parameter tuning every time</li>
+</ol>
+<hr>
+<blockquote>Based on a real production-project post-mortem, anonymized: no client or product details.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

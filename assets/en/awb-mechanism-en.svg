@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Helvetica,Arial,sans-serif">
+  <rect width="900" height="620" fill="#fafbfc"/>
+  <text x="450" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#222">Slider vs. Gains: Same Math, Different Degrees of Freedom</text>
+  <rect x="60" y="56" width="380" height="216" rx="10" fill="#f7fafc" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="250" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b6cb0">"Color-temperature slider"</text>
+  <defs><linearGradient id="wc" x1="0" x2="1"><stop offset="0" stop-color="#ffb86b"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs>
+  <rect x="90" y="120" width="320" height="34" rx="17" fill="url(#wc)" stroke="#cbd5e0"/>
+  <circle cx="250" cy="137" r="20" fill="#fff" stroke="#4a5568" stroke-width="2"/>
+  <line x1="250" y1="137" x2="250" y2="180" stroke="#4a5568" stroke-width="1.6" marker-end="none"/>
+  <polygon points="250,196 243,184 257,184" fill="#4a5568"/>
+  <text x="250" y="214" text-anchor="middle" font-size="13" fill="#4a5568">1-D: slides along the blackbody locus</text>
+  <text x="250" y="232" text-anchor="middle" font-size="12" fill="#718096">R/B gains linked (warm ↔ cool only)</text>
+  <rect x="500" y="56" width="380" height="216" rx="10" fill="#f7fafc" stroke="#c53030" stroke-width="2"/>
+  <text x="690" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#c53030">AWB: three independent channel gains</text>
+  <g font-size="13" font-weight="bold">
+    <text x="540" y="122" fill="#c53030">R</text><rect x="560" y="112" width="280" height="16" rx="4" fill="#fed7d7"/><rect x="560" y="112" width="200" height="16" rx="4" fill="#e53e3e"/>
+    <text x="540" y="162" fill="#276749">G</text><rect x="560" y="152" width="280" height="16" rx="4" fill="#c6f6d5"/><rect x="560" y="152" width="160" height="16" rx="4" fill="#38a169"/>
+    <text x="540" y="202" fill="#2b6cb0">B</text><rect x="560" y="192" width="280" height="16" rx="4" fill="#bee3f8"/><rect x="560" y="192" width="70" height="16" rx="4" fill="#3182ce"/>
+  </g>
+  <text x="690" y="238" text-anchor="middle" font-size="13" fill="#4a5568">3-D: any direction in the chromaticity plane</text>
+  <text x="690" y="256" text-anchor="middle" font-size="12" fill="#718096">r_mult = 1 + T/200 · b_mult = 1 − T/200 (AgX)</text>
+  <rect x="60" y="296" width="820" height="120" rx="10" fill="#f7fafc" stroke="#718096"/>
+  <text x="470" y="324" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a5568">Blue-wall example — "B gain ↓, R gain ↑"</text>
+  <rect x="190" y="342" width="70" height="44" rx="6" fill="#2b4bd6"/>
+  <text x="225" y="410" text-anchor="middle" font-size="13" fill="#4a5568">blue</text>
+  <line x1="270" y1="364" x2="330" y2="364" stroke="#4a5568" stroke-width="1.6"/><polygon points="340,364 328,358 328,370" fill="#4a5568"/>
+  <rect x="350" y="342" width="70" height="44" rx="6" fill="#8a3bd6"/>
+  <text x="385" y="410" text-anchor="middle" font-size="13" fill="#4a5568">purple</text>
+  <line x1="430" y1="364" x2="490" y2="364" stroke="#4a5568" stroke-width="1.6"/><polygon points="500,364 488,358 488,370" fill="#4a5568"/>
+  <rect x="510" y="342" width="70" height="44" rx="6" fill="#d63b3b"/>
+  <text x="545" y="410" text-anchor="middle" font-size="13" fill="#4a5568">red</text>
+  <text x="700" y="352" font-size="12" fill="#718096">The actual path depends on the</text>
+  <text x="700" y="370" font-size="12" fill="#718096">gain ratio — not a rigid 180° hue</text>
+  <text x="700" y="388" font-size="12" fill="#718096">rotation. "Complementary" describes</text>
+  <text x="700" y="406" font-size="12" fill="#718096">the landing point of balanced over-comp.</text>
+  <rect x="60" y="440" width="820" height="70" rx="10" fill="#edf2f7"/>
+  <text x="470" y="466" text-anchor="middle" font-size="13" fill="#4a5568">In linear RGB: axis-aligned scaling about the origin. Projected onto the chromaticity diagram</text>
+  <text x="470" y="486" text-anchor="middle" font-size="13" fill="#4a5568">(x = X/(X+Y+Z)) it becomes a <tspan font-weight="bold" fill="#c53030">projective transform</tspan> — the white point moves,</text>
+  <text x="470" y="503" text-anchor="middle" font-size="13" fill="#4a5568">the gamut boundary deforms, hues are stretched unevenly.</text>
+  <text x="450" y="560" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Problem ≠ "gains vs slider" — it is 1-D compensation released into arbitrary 3-D compensation.</text>
+</svg>

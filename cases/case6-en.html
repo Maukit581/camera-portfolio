@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Helmet Field Survivability (EN)</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">Making a Body-Worn Camera Survive the Field</div><h2>Making a Body-Worn Camera Survive the Field: Stabilization, Weak-Network Streaming, and Thermal Tuning on Android 9</h2>
+<p><strong>Keywords</strong>: Android 9.0 · EIS · IMX214 · MT6765 · adaptive bitrate · resume-from-breakpoint · thermal management · battery life · mobile video</p>
+<blockquote>Role: test lead (drove the entire test process: audio/video quality evaluation, function/performance/reliability testing, bug triage and resolution)<br>Results: MTF50 +42% under vibration; 100% stream recovery on 3G; 8-hour continuous operation</blockquote>
+<hr>
+<h3>1. Background</h3>
+<p>A smart-helmet terminal on Android 9.0, integrating mobile connectivity, an HD stabilized camera, multi-mode positioning, and environment sensing, with Wi-Fi/4G dual-mode transport synchronized to a management platform in the cloud. Core modules:</p>
+<ul>
+<li>Real-time audio/video capture</li>
+<li>Two-way voice intercom</li>
+<li>Intelligent safety protection</li>
+<li>Local storage + cloud sync</li>
+</ul>
+<h3>2. Three Core Problems: Location and Resolution</h3>
+<h4>Problem 1: Defocus and blur in dynamic work scenes</h4>
+<p><strong>Symptom</strong>: blurry image and focus drift while the wearer moves / under vibration.</p>
+<p><strong>Three-pronged fix</strong>:</p>
+<ol>
+<li><strong>Rebuilt the stabilization algorithm</strong>: gyroscope data compensates motion blur (EIS data path brought online end-to-end)</li>
+<li><strong>Lens-module recalibration</strong>: optimized the Sony IMX214 sensor's focus response curve</li>
+<li><strong>Compute offload</strong>: image processing moved to a dedicated ISP chip</li>
+</ol>
+<p><strong>Results</strong>: CPU load down 37%; <strong>MTF50 up 42% under vibration</strong>.</p>
+<h4>Problem 2: Audio/video stream breakage on weak networks</h4>
+<p><strong>Symptom</strong>: streams dropped on weak networks (packet loss &gt;15%); intercom interrupted; video lost.</p>
+<p><strong>Three-layer protection</strong>:</p>
+<ol>
+<li><strong>Adaptive bitrate</strong>: dynamically switch 1080P/720P by signal strength</li>
+<li><strong>Resume-from-breakpoint protocol + ring buffer</strong>: local cache supports up to 2 hours of recording; transmission resumes when the network recovers</li>
+<li><strong>Priority policy</strong>: voice packets get higher transport priority than video frames (intercom always stays usable)</li>
+</ol>
+<p><strong>Result</strong>: <strong>100% video stream recovery on 3G signals</strong>.</p>
+<h4>Problem 3: CPU temperature sustained at 75°C</h4>
+<p><strong>Symptom</strong>: 75°C CPU under continuous operation — thermal throttling, lag, battery collapse.</p>
+<p><strong>Three-layer cooling</strong>:</p>
+<ol>
+<li><strong>Scheduler optimization</strong>: capped background-service CPU quotas</li>
+<li><strong>Hardware acceleration</strong>: enabled GPU decode on the MediaTek MT6765 (freed the CPU from software decode)</li>
+<li><strong>Dynamic frame throttling</strong>: auto-disable non-core sensors when temperature exceeds 60°C</li>
+</ol>
+<p><strong>Result</strong>: temperature under control; continuous operation extended to <strong>8 hours</strong> (in a 450g ultra-light build).</p>
+<h3>3. Takeaways</h3>
+<ol>
+<li><strong>"Blur/defocus" is a chain problem, not a single-point problem.</strong> Stabilization (software), focus curve (module calibration), and compute (ISP offload) all had to move together — touching only one would never have produced a 42% MTF50 gain.</li>
+<li><strong>The weak-network product principle: protect voice, drop video, buffer everything.</strong> The priority policy keeps intercom always usable; the ring buffer + resume-from-breakpoint makes video "late but never lost" — a product methodology for mobile video terminals, worth an article of its own.</li>
+<li><strong>The 75°C playbook: find the heat source, offload, throttle.</strong> GPU decode offload, background quotas, and temperature-triggered shedding — the standard thermal-management play, but it must be balanced against product features (which sensors can be turned off).</li>
+<li><strong>Quantified acceptance is a test lead's leverage.</strong> MTF50 +42%, 100% recovery, 8-hour battery — three numbers, three delivery scorecards.</li>
+</ol>
+<blockquote>Based on a real production-project post-mortem, anonymized: no client or product details.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>

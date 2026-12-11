@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Array Camera Reliability Turnaround (EN)</title><style>
+:root { --bg:#0f1115; --panel:#171a21; --text:#d7dae0; --muted:#8a919e; --accent:#4da3ff; --line:#262b35; --code:#10131a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 96px; }
+header.site { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:40px; }
+.site-title { font-size:22px; font-weight:700; color:#fff; }
+.site-title a { color:#fff; }
+.site-sub { color:var(--muted); font-size:14px; margin-top:6px; }
+.hero h1 { font-size:30px; color:#fff; line-height:1.4; margin-bottom:12px; }
+.hero p { color:var(--muted); font-size:15px; max-width:640px; }
+.skills { margin:36px 0; }
+.skills h2, .cases h2 { font-size:18px; color:#fff; margin-bottom:14px; }
+.skill-group { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+.skill-group h3 { font-size:15px; color:var(--accent); margin-bottom:6px; }
+.skill-group p { font-size:14px; color:var(--text); }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s; }
+.card:hover { border-color:var(--accent); text-decoration:none; }
+.card h3 { font-size:17px; color:#fff; margin-bottom:4px; }
+.card .en { color:var(--muted); font-size:13px; margin-bottom:10px; }
+.card p { color:var(--text); font-size:14px; margin-bottom:10px; }
+.tags span { display:inline-block; font-size:12px; color:var(--accent); background:#1b2433; border-radius:4px; padding:2px 8px; margin-right:6px; }
+article h1 { font-size:26px; color:#fff; margin-bottom:8px; }
+article h2 { font-size:20px; color:#fff; margin:34px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+article h3 { font-size:17px; color:#fff; margin:24px 0 10px; }
+article p { margin:10px 0; }
+article ul, article ol { margin:10px 0 10px 24px; }
+article li { margin:5px 0; }
+article blockquote { border-left:3px solid var(--line); padding:8px 14px; color:var(--muted); margin:12px 0; background:var(--panel); border-radius:0 8px 8px 0; }
+article table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+article th, article td { border:1px solid var(--line); padding:7px 10px; text-align:left; }
+article th { background:var(--panel); color:#fff; }
+article pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; margin:14px 0; }
+article code { font-family:ui-monospace,Menlo,monospace; background:var(--code); border-radius:4px; padding:1px 5px; font-size:13px; }
+article pre code { background:none; padding:0; }
+article img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin:12px 0; }
+article hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.back { display:inline-block; margin-bottom:24px; font-size:14px; }
+footer { margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+</style></head><body><div class="wrap"><header class="site"><div class="site-title"><a href="../index.html">📷 相机系统工程师 · 作品集</a></div><div class="site-sub">Camera Systems · ISP · Embedded · IQ · Mass Production</div></header><a class="back" href="../index.html">← 返回作品集</a><article><div style="color:#8a919e;margin-bottom:6px;">From 40% Defect Rate to Zero-Field Failures</div><h2>From 40% Defect Rate to Zero-Field Failures: An Array-Camera Pilot-Production Reliability Turnaround</h2>
+<p><strong>Keywords</strong>: array camera · image stitching · pilot production rework · network stability · hardware reliability · embedded OTA · production delivery</p>
+<blockquote>Role: test lead (took over a pilot-production quality crisis, led full re-testing and fault localization, drove systemic rework)<br>Results: defect rate 40% → zero-defect delivery; batch delivery completed within contract; 100% customer satisfaction</blockquote>
+<hr>
+<h3>1. Background</h3>
+<p>A high-performance array-camera system built from cameras at multiple spatial positions capturing different viewpoints, stitched into <strong>ultra-high-resolution, long-distance, wide-FOV surveillance</strong>, with real-time detail access and after-the-fact playback across the panoramic range.</p>
+<h3>2. The Problem: Pilot Production Blew Up</h3>
+<p>When I took over, the small-batch pilot run had erupted with multiple severe failures:</p>
+<ul>
+<li>Network link failures</li>
+<li>Motherboard burnouts</li>
+<li>Devices failing to boot</li>
+<li>OTA upgrades failing</li>
+</ul>
+<p><strong>The device defect rate hit 40%</strong>, and the delivery contract was at risk.</p>
+<h3>3. Decisions and Actions</h3>
+<p>I <strong>halted the pilot run</strong>, proposed a <strong>modular test plan</strong>, organized the test team to complete full re-testing and fault localization within one month, and ran targeted tests on the critical issues.</p>
+<h4>Issue 1: Unstable network links</h4>
+<ul>
+<li><strong>Root cause</strong>: flat (single-row) cables lack twisted pairs — weak crosstalk and EMI suppression, with bit-error rates exceeding spec over long runs</li>
+<li><strong>Fix</strong>: replaced single-row cables with twisted-pair cables</li>
+<li><strong>Result</strong>: network stability above <strong>99.5%</strong></li>
+</ul>
+<h4>Issue 2: Motherboard burnouts (25% failure rate)</h4>
+<ul>
+<li><strong>Root cause</strong>: tantalum capacitors lost control of surge current as temperature rose — tantalums are extremely sensitive to voltage derating and inrush; at high temperature they risk thermal runaway, drawing excessive current and burning the board</li>
+<li><strong>Fix</strong>: replaced tantalum capacitors with ceramic capacitors</li>
+<li><strong>Result</strong>: motherboard failure rate <strong>25% → 0</strong></li>
+</ul>
+<h4>Issue 3: Devices failing to boot (only 78% boot success)</h4>
+<ul>
+<li><strong>Root cause</strong>: redundant logs kept writing during runtime until memory/storage was exhausted; at boot the device ran out of resources and failed to come up</li>
+<li><strong>Fix</strong>: optimized the software logging mechanism; redundant logs removed at build/packaging time</li>
+<li><strong>Result</strong>: boot success rate <strong>78% → 99%</strong></li>
+</ul>
+<h4>Issue 4: OTA upgrades failing</h4>
+<ul>
+<li><strong>Root cause</strong>: upgrade files remained on the device after each upgrade, consuming storage and interfering with subsequent upgrade flows</li>
+<li><strong>Fix</strong>: the software now automatically clears upgrade files after every successful upgrade</li>
+<li><strong>Result</strong>: upgrade success rate <strong>100%</strong></li>
+</ul>
+<h3>4. Outcome</h3>
+<p>After systemic rework and full retesting, the product stabilized; the restarted pilot run passed validation. <strong>The batch delivery was completed within the contract window with 100% customer satisfaction.</strong></p>
+<h3>5. Takeaways</h3>
+<ol>
+<li><strong>A pilot-run defect rate is the concentrated eruption window of design flaws.</strong> Halting the run at 40% was the right call — pushing through would have carried every problem into mass production and customer sites, where rework costs rise exponentially.</li>
+<li><strong>Four issues, four layers</strong>: network (signal integrity), motherboard (component reliability selection), boot (software resource management), OTA (deployment flow). Reliability in an array camera is a systems problem; single-point fixes do not solve the whole.</li>
+<li><strong>The value of a modular test plan</strong>: splitting the whole unit into independently verifiable modules let us finish full re-testing and localization in one month — the key lever for test efficiency.</li>
+<li><strong>Quantified closure</strong>: every issue has before/after data (99.5% / 0 / 99% / 100%) — the credible evidence behind a production delivery claim.</li>
+</ol>
+<blockquote>Based on a real production-project post-mortem, anonymized: no client or product details.</blockquote></article><footer>© 2026 · 案例均基于真实项目复盘、已脱敏 · 联系方式：<a href="mailto:cynlin@outlook.com">cynlin@outlook.com</a></footer></div></body></html>
